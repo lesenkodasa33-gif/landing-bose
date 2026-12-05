@@ -10,20 +10,7 @@
   clip-path: inset(50%);
 }
 
-@mixin focus-ring($color: var(--color-teal), $offset: 2px) {
+@mixin focus-ring($color: currentcolor, $offset: 2px) {
   outline: 2px solid $color;
   outline-offset: $offset;
-}
-
-@mixin center-box($size) {
-  display: grid;
-  place-items: center;
-  width: $size;
-  height: $size;
-}
-
-@mixin filter-active {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-white);
 }

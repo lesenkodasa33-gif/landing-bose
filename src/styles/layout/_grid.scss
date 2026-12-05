@@ -1,0 +1,47 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@layer layout {
+  .grid {
+    --grid-columns: #{map.get($grid, 'base', 'columns')};
+    --grid-gutter: #{rem(map.get($grid, 'base', 'gutter'))};
+    --grid-margin: #{rem(map.get($grid, 'base', 'margin'))};
+
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    width: 100%;
+    max-width: rem($grid-max-width);
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+
+    @include mq(md) {
+      --grid-columns: #{map.get($grid, 'md', 'columns')};
+      --grid-gutter: #{rem(map.get($grid, 'md', 'gutter'))};
+      --grid-margin: #{rem(map.get($grid, 'md', 'margin'))};
+    }
+
+    @include mq(lg) {
+      --grid-columns: #{map.get($grid, 'lg', 'columns')};
+      --grid-gutter: #{rem(map.get($grid, 'lg', 'gutter'))};
+      --grid-margin: #{rem(map.get($grid, 'lg', 'margin'))};
+    }
+
+    &--debug {
+      --grid-column: calc(
+        (100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)
+      );
+
+      min-height: 100vh;
+      background-image: repeating-linear-gradient(
+        to right,
+        rgb(255 0 0 / 10%) 0,
+        rgb(255 0 0 / 10%) var(--grid-column),
+        transparent var(--grid-column),
+        transparent calc(var(--grid-column) + var(--grid-gutter))
+      );
+      background-clip: content-box;
+      background-origin: content-box;
+    }
+  }
+}

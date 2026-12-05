@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+@layer base {
+  :root {
+    @each $name, $value in $colors {
+      --color-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $fonts {
+      --font-#{$name}: #{$value};
+    }
+  }
+}
