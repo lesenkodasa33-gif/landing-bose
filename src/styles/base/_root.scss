@@ -6,6 +6,12 @@
       --color-#{$name}: #{$value};
     }
 
+    html {
+      @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+      }
+    }
+
     @each $name, $value in $fonts {
       --font-#{$name}: #{$value};
     }

@@ -1,4 +1,4 @@
-section.contact
+section#contacts.contact
   .contact__inner.grid
     h2.section-title.contact__title Contact us
     form.contact__form(action='#', method='get')
@@ -26,8 +26,18 @@ section.contact
           placeholder='Your message'
         )
       button.contact__button(type='submit') Send
-    address.contact__info
-      a.contact__link(href=contacts.phoneHref || contacts.tel)= contacts.phone
-      a.contact__link(href=`mailto:${contacts.email}`)= contacts.email
-      each line in contacts.address
-        span.contact__line= line
+        address.contact__info
+      .contact__item
+        span.contact__label Phone
+        a.contact__link(href='tel:+1234555555555') +1 234 5555-55-55
+      .contact__item
+        span.contact__label Email
+        a.contact__link(href='mailto:hello@miami.com') hello@miami.com
+      .contact__item
+        span.contact__label Address
+        span.contact__text
+          | 400 first ave.
+          br
+          | suite 700
+          br
+          | Minneapolis, MN 55401

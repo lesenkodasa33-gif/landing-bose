@@ -2,15 +2,14 @@
 
 @layer components {
   .banner {
-    height: rem(260);
+    height: rem(200);
 
     @include mq(md) {
-      height: rem(360);
+      height: rem(400);
     }
 
     @include mq(lg) {
-      height: auto;
-      aspect-ratio: 1440 / 610;
+      height: rem(460);
     }
 
     &__picture {
