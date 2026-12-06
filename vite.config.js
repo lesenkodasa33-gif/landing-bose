@@ -3,7 +3,7 @@ import pug from '@vituum/vite-plugin-pug';
 import path from 'path';
 
 export default ({ command, isPreview }) => ({
-  base: command === 'build' || isPreview ? '/landing-keepsake-vite/' : '/',
+  base: command === 'build' || isPreview ? '/landing-bose/' : '/',
   build: {
     assetsInlineLimit: 0,
   },
