@@ -1,0 +1,116 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contact {
+    padding-block: rem(40);
+
+    &__title {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+
+    &__form,
+    &__info {
+      grid-column: 1 / -1;
+    }
+
+    &__form {
+      display: grid;
+      gap: rem(16);
+
+      @include mq(md) {
+        grid-column: 1 / 4;
+      }
+
+      @include mq(lg) {
+        grid-column: 1 / 7;
+      }
+    }
+
+    &__info {
+      display: grid;
+      align-content: start;
+      gap: rem(4);
+      font-style: normal;
+
+      @include mq(md) {
+        grid-column: 4 / 7;
+      }
+
+      @include mq(lg) {
+        grid-column: 8 / 13;
+      }
+    }
+
+    &__field {
+      display: grid;
+      gap: rem(4);
+    }
+
+    &__label {
+      @include text-style('label');
+
+      color: var(--color-placeholder);
+    }
+
+    &__input {
+      @include text-style('field');
+
+      width: 100%;
+      padding: rem(12) rem(16);
+      border: 1px solid var(--color-field-border);
+      border-radius: rem(4);
+      background: var(--color-field-bg);
+      color: var(--color-text);
+      transition: border-color $transition;
+
+      &::placeholder {
+        color: var(--color-placeholder);
+      }
+
+      &:focus-visible {
+        border-color: var(--color-ink);
+        outline: none;
+      }
+
+      &--area {
+        resize: vertical;
+      }
+    }
+
+    &__button {
+      @include text-style('button');
+
+      padding: rem(14) rem(24);
+      border: 0;
+      border-radius: rem(4);
+      background: var(--color-ink);
+      color: var(--color-white);
+      cursor: pointer;
+      transition: background-color $transition;
+
+      &:hover {
+        background: var(--color-ink-pressed);
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    &__link,
+    &__line {
+      @include text-style('text');
+
+      color: var(--color-text);
+    }
+
+    &__link {
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

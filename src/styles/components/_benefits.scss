@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .benefits {
+    padding-block: rem(40);
+
+    &__title,
+    &__list,
+    &__text {
+      grid-column: 1 / -1;
+    }
+
+    &__list {
+      margin: 0 0 rem(16);
+      padding: 0;
+      list-style: none;
+
+      @include mq(md) {
+        column-count: 2;
+      }
+    }
+
+    &__item {
+      @include text-style('text');
+
+      font-weight: 700;
+    }
+
+    &__text {
+      @include text-style('text');
+
+      margin: 0;
+      color: var(--color-text);
+    }
+  }
+}

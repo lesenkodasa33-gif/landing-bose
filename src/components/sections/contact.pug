@@ -1,0 +1,33 @@
+section.contact
+  .contact__inner.grid
+    h2.section-title.contact__title Contact us
+    form.contact__form(action='#', method='get')
+      .contact__field
+        label.contact__label(for='contact-name') Name
+        input#contact-name.contact__input(
+          type='text',
+          name='name',
+          placeholder='Your name',
+          autocomplete='name'
+        )
+      .contact__field
+        label.contact__label(for='contact-email') Email
+        input#contact-email.contact__input(
+          type='email',
+          name='email',
+          placeholder='Your email',
+          autocomplete='email'
+        )
+      .contact__field
+        label.contact__label(for='contact-message') Message
+        textarea#contact-message.contact__input.contact__input--area(
+          name='message',
+          rows='4',
+          placeholder='Your message'
+        )
+      button.contact__button(type='submit') Send
+    address.contact__info
+      a.contact__link(href=contacts.phoneHref || contacts.tel)= contacts.phone
+      a.contact__link(href=`mailto:${contacts.email}`)= contacts.email
+      each line in contacts.address
+        span.contact__line= line

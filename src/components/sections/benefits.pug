@@ -1,0 +1,8 @@
+section.benefits
+  .benefits__inner.grid
+    h2.section-title.benefits__title Why buy direct
+    ul.benefits__list
+      each item in benefits
+        - const label = typeof item === 'string' ? item : item.title || item.text || item.name;
+        li.benefits__item= label
+    p.benefits__text= benefitsText
