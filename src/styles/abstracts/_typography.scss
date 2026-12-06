@@ -67,6 +67,16 @@ $text-styles: (
     weight: 400,
     line-height: 1.4,
   ),
+  'text': (
+    size: 14,
+    weight: 400,
+    line-height: 1.6,
+  ),
+  'label': (
+    size: 11,
+    weight: 500,
+    line-height: 1.4,
+  ),
 );
 
 @mixin text-style($name) {
