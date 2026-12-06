@@ -1,0 +1,84 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    background: var(--color-menu-bg);
+    color: var(--color-text);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity $transition,
+      visibility $transition;
+
+    &:target {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    &__inner {
+      padding-block: rem(32);
+    }
+
+    &__content {
+      grid-column: 1 / -1;
+    }
+
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__icon {
+      font-size: rem(24);
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: rem(32);
+      margin-block: rem(48);
+    }
+
+    &__link,
+    &__phone,
+    &__call,
+    &__close {
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    &__link {
+      @include text-style('menu-link');
+
+      display: block;
+
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+
+    &__contacts {
+      display: flex;
+      flex-direction: column;
+      gap: rem(12);
+      align-items: flex-start;
+    }
+
+    &__phone {
+      @include text-style('menu-phone');
+    }
+
+    &__call {
+      @include text-style('menu-call');
+
+      padding-bottom: rem(4);
+      border-bottom: 1px solid currentcolor;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+mixin icon(name)
+  span.icon(class=`icon--${name}`, aria-hidden='true')&attributes(attributes)
+    case name
+      when 'phone'
+        include ../assets/icons/phone.svg
+      when 'burger'
+        include ../assets/icons/burger.svg
+      when 'close'
+        include ../assets/icons/close.svg

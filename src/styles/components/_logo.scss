@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .logo {
+    display: block;
+    color: var(--color-text);
+    line-height: 0;
+
+    &__image {
+      width: rem(100);
+      height: auto;
+
+      @include mq(md) {
+        width: rem(170);
+      }
+
+      @include mq(lg) {
+        width: rem(190);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

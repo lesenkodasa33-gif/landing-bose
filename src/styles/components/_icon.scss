@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 0;
+
+    &__line {
+      stroke-dasharray: 16 0;
+      transition: stroke-dasharray $transition;
+    }
+
+    &--burger:hover &__line:first-child {
+      stroke-dasharray: 11 5;
+    }
+
+    &--burger:hover &__line:last-child {
+      stroke-dasharray: 7 9;
+    }
+  }
+}

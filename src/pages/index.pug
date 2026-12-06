@@ -19,9 +19,16 @@ block data
   include ../data/data
 
 block header
+  include ../components/header
 
 block content
-  main.grid.grid--debug
-    h1 Bose
+  main.grid
+    div
+      +btn('Default', '#')
+      +btn('Send')(type='submit')
+    div
+      +field('name', 'Name', { autocomplete: 'name' })
+      +field('email', 'Email', { type: 'email', autocomplete: 'email' })
+      +field('message', 'Message', { multiline: true })
 
 block footer

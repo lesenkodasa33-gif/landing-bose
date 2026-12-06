@@ -1,10 +1,6 @@
-mixin btn(label, href = '#', variant = 'primary')
-  case variant
-    when 'secondary'
-      - var modifier = 'button--secondary';
-    default
-      - var modifier = 'button--primary';
-  a.button(class=modifier, href=href)&attributes(attributes)
-    = label
-    if block
-      block
+mixin btn(label, href)
+  if href
+    a.button(href=href)&attributes(attributes)= label
+  else
+    - const attrs = Object.assign({ type: 'button' }, attributes);
+    button.button&attributes(attrs)= label

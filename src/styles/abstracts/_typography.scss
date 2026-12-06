@@ -1,0 +1,55 @@
+@use 'sass:map';
+@use 'functions' as *;
+
+$text-styles: (
+  'menu-link': (
+    size: 18,
+    weight: 700,
+    line-height: 1.2,
+    spacing: 0.1em,
+    transform: uppercase,
+  ),
+  'menu-phone': (
+    size: 14,
+    weight: 600,
+    line-height: 1.4,
+  ),
+  'menu-call': (
+    size: 10,
+    weight: 600,
+    line-height: 1.4,
+    spacing: 0.12em,
+    transform: uppercase,
+  ),
+  'header-phone': (
+    size: 14,
+    weight: 600,
+    line-height: 1.4,
+  ),
+  'button': (
+    size: 14,
+    weight: 700,
+    line-height: 1.2,
+  ),
+  'field': (
+    size: 13,
+    weight: 400,
+    line-height: 1.4,
+  ),
+);
+
+@mixin text-style($name) {
+  $style: map.get($text-styles, $name);
+
+  font-size: rem(map.get($style, 'size'));
+  font-weight: map.get($style, 'weight');
+  line-height: map.get($style, 'line-height');
+
+  @if map.has-key($style, 'spacing') {
+    letter-spacing: map.get($style, 'spacing');
+  }
+
+  @if map.has-key($style, 'transform') {
+    text-transform: map.get($style, 'transform');
+  }
+}

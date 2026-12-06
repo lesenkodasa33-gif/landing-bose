@@ -1,0 +1,62 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .header {
+    position: relative;
+    z-index: 5;
+    color: var(--color-text);
+
+    &__inner {
+      align-items: center;
+      min-height: rem(64);
+    }
+
+    &__logo {
+      grid-row: 1;
+      grid-column: 1 / span 2;
+      justify-self: start;
+    }
+
+    &__actions {
+      display: flex;
+      grid-row: 1;
+      grid-column: 1 / -1;
+      gap: rem(16);
+      align-items: center;
+      justify-self: end;
+    }
+
+    &__icon {
+      font-size: rem(24);
+    }
+
+    &__phone,
+    &__burger {
+      display: inline-flex;
+      gap: rem(8);
+      align-items: center;
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    &__phone-number {
+      @include text-style('header-phone');
+
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0;
+      transition:
+        max-width $transition,
+        opacity $transition;
+    }
+
+    &__phone:hover &__phone-number,
+    &__phone:focus-visible &__phone-number {
+      max-width: rem(160);
+      opacity: 1;
+    }
+  }
+}
