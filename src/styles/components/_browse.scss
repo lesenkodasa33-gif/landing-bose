@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .browse {
+    padding-block: rem(48);
+
+    @include mq(lg) {
+      padding-block: rem(80);
+    }
+
+    &__title {
+      grid-column: 1 / -1;
+      margin-bottom: rem(40);
+    }
+
+    &__more {
+      grid-column: 1 / -1;
+      justify-self: center;
+      margin-top: rem(40);
+    }
+  }
+}

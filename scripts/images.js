@@ -6,10 +6,13 @@ const input = 'src/assets/images-src';
 const output = 'src/assets/images';
 
 const sets = {
-  work: [180, 358],
-  journal: [75, 150],
+  hero: [720, 1440],
+  banner: [720, 1440],
+  product: [392, 784],
+  wide: [392, 784],
+  narrow: [184, 368],
 };
-
+const kind = (name) => (/-(wide|narrow)$/.test(name) ? name.split('-').pop() : name.split('-')[0]);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
@@ -17,7 +20,7 @@ for (const file of readdirSync(input)) {
   const { name, ext } = path.parse(file);
   if (!/^\.(png|jpe?g)$/i.test(ext)) continue;
 
-  const widths = sets[name.split('-')[0]];
+  const widths = sets[kind(name)];
   if (!widths) {
     console.warn(`Пропущено ${file}: невідомий префікс`);
     continue;

@@ -1,0 +1,7 @@
+section#recommended.recommended
+  .recommended__inner.grid
+    h2.section-title.recommended__title Recommended
+    ul.recommended__list
+      each product in products
+        li.recommended__item
+          +product-card(product)

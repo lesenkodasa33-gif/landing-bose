@@ -2,13 +2,18 @@
 
 @layer components {
   .header {
-    position: relative;
+    position: absolute;
+    inset: 0 0 auto;
     z-index: 5;
     color: var(--color-text);
 
     &__inner {
       align-items: center;
       min-height: rem(64);
+
+      @include mq(lg) {
+        min-height: rem(96);
+      }
     }
 
     &__logo {

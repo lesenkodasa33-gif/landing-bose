@@ -1,0 +1,22 @@
+section#categories.browse
+  .browse__inner.grid
+    h2.section-title.browse__title Browse Bose products by category
+    each category in categories
+      article.category
+        h3.category__title= category.title
+        ul.category__images
+          each image in category.images
+            li.category__item(class=`category__item--${image.size}`)
+              +picture(image.name, image.alt, {
+                widths: image.size === 'wide' ? [392, 784] : [184, 368],
+                width: image.size === 'wide' ? 784 : 368,
+                height: 368,
+                sizes:
+                  image.size === 'wide'
+                    ? '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px'
+                    : '(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px',
+                imgClass: 'category__image',
+                pictureClass: 'category__picture',
+              })
+    .browse__more
+      +btn('View all', '#')

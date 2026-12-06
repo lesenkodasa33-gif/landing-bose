@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .product-card {
+    &__image {
+      width: 100%;
+      height: auto;
+      margin-bottom: rem(16);
+      object-fit: contain;
+    }
+
+    &__name {
+      @include text-style('product-name');
+    }
+
+    &__category {
+      @include text-style('product-category');
+
+      color: var(--color-muted);
+    }
+
+    &__price {
+      @include text-style('product-price');
+
+      margin-top: rem(8);
+    }
+  }
+}

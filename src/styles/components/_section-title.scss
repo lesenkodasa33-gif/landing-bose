@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section-title {
+    @include text-style('section-title');
+
+    text-align: center;
+
+    @include mq(md) {
+      font-size: rem(32);
+    }
+
+    @include mq(lg) {
+      font-size: rem(36);
+    }
+  }
+}

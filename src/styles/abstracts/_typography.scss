@@ -2,6 +2,37 @@
 @use 'functions' as *;
 
 $text-styles: (
+  'hero-title': (
+    size: 24,
+    weight: 700,
+    line-height: 1.15,
+    style: italic,
+  ),
+  'section-title': (
+    size: 28,
+    weight: 700,
+    line-height: 1.2,
+  ),
+  'product-name': (
+    size: 14,
+    weight: 600,
+    line-height: 1.4,
+  ),
+  'product-category': (
+    size: 14,
+    weight: 400,
+    line-height: 1.4,
+  ),
+  'product-price': (
+    size: 14,
+    weight: 700,
+    line-height: 1.4,
+  ),
+  'category-title': (
+    size: 14,
+    weight: 600,
+    line-height: 1.4,
+  ),
   'menu-link': (
     size: 18,
     weight: 700,
@@ -44,6 +75,10 @@ $text-styles: (
   font-size: rem(map.get($style, 'size'));
   font-weight: map.get($style, 'weight');
   line-height: map.get($style, 'line-height');
+
+  @if map.has-key($style, 'style') {
+    font-style: map.get($style, 'style');
+  }
 
   @if map.has-key($style, 'spacing') {
     letter-spacing: map.get($style, 'spacing');

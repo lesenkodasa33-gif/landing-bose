@@ -22,13 +22,9 @@ block header
   include ../components/header
 
 block content
-  main.grid
-    div
-      +btn('Default', '#')
-      +btn('Send')(type='submit')
-    div
-      +field('name', 'Name', { autocomplete: 'name' })
-      +field('email', 'Email', { type: 'email', autocomplete: 'email' })
-      +field('message', 'Message', { multiline: true })
+  main
+    include ../components/sections/hero
+    include ../components/sections/recommended
+    include ../components/sections/browse
 
 block footer
